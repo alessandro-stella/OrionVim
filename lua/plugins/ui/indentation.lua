@@ -30,7 +30,17 @@ return {
 		event = { "BufReadPre", "BufNewFile" },
 		init = function()
 			vim.api.nvim_create_autocmd("FileType", {
-				pattern = { "NvimTree", "help", "Trouble", "trouble", "lazy", "mason", "notify", "toggleterm" },
+				pattern = {
+					"NvimTree",
+					"help",
+					"Trouble",
+					"trouble",
+					"lazy",
+					"mason",
+					"notify",
+					"toggleterm",
+					"prolog",
+				},
 				callback = function(args)
 					vim.b[args.buf].miniindentscope_disable = true
 				end,
