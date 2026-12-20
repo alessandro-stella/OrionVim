@@ -1,4 +1,3 @@
-local o = vim.o
 local opt = vim.opt
 
 -- Disable mode text at bottom left (already in lualine)
@@ -66,6 +65,22 @@ opt.sidescrolloff = 5
 
 -- Show at least 8 rows before and after the cursor
 opt.scrolloff = 8
+
+-- Allow clipboard passthrough for ssh sessions
+local osc52 = require("vim.ui.clipboard.osc52")
+
+local function paste()
+	return {
+		vim.fn.split(vim.fn.getreg(""), "\n"),
+		vim.fn.getregtype(""),
+	}
+end
+
+vim.g.clipboard = {
+	name = "OSC 52",
+	copy = { ["+"] = osc52.copy("+"), ["*"] = osc52.copy("*") },
+	paste = { ["+"] = paste, ["*"] = paste },
+}
 
 -- Use system clipboard
 opt.clipboard = "unnamedplus"
