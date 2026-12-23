@@ -98,7 +98,7 @@ end, { desc = "Go to next diagnostic message" })
 map("n", "<leader>e", vim.diagnostic.open_float, { desc = "Show diagnostic error messages" })
 
 -- Rename variable/function (uses LSP)
-map("n", "<leader>ra", "<cmd>Lspsaga rename<CR>", { desc = "Rename variable" })
+map("n", "<leader>ra", vim.lsp.buf.rename, { desc = "Rename variable" })
 
 -- Remove search highlighting
 map("n", "<Esc>", ":nohlsearch<CR><Esc>", { noremap = true, silent = true })
